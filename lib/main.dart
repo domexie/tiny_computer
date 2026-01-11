@@ -503,7 +503,15 @@ sed -i -E "s@^(VNC_RESOLUTION)=.*@\\1=${w}x${h}@" \$(command -v startvnc)""");
             },
           ),
           const SizedBox.square(dimension: 8),
-          SwitchListTile(title: Text(AppLocalizations.of(context)!.enableVirgl), subtitle: Text(AppLocalizations.of(context)!.applyOnNextLaunch), value: Util.getGlobal("virgl") as bool, onChanged:(value) {
+          SwitchListTile(title: Text(AppLocalizations.of(context)!.enableVirgl), subtitle: Text(AppLocalizations.of(context)!.applyOnNextLaunch), value: Util.getGlobal("virgl") as bool, onChanged:(value) async {
+            if (value && (Util.getGlobal("turnip") || Util.getGlobal("mesaZink"))) {
+              if (!context.mounted) return;
+              ScaffoldMessenger.of(context).hideCurrentSnackBar();
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(content: Text(AppLocalizations.of(context)!.graphicsAccelerationConflict))
+              );
+              return;
+            }
             G.prefs.setBool("virgl", value);
             setState(() {});
           },),
@@ -519,6 +527,14 @@ sed -i -E "s@^(VNC_RESOLUTION)=.*@\\1=${w}x${h}@" \$(command -v startvnc)""");
           ),
           const SizedBox.square(dimension: 8),
           SwitchListTile(title: Text(AppLocalizations.of(context)!.enableTurnipZink), subtitle: Text(AppLocalizations.of(context)!.applyOnNextLaunch), value: Util.getGlobal("turnip") as bool, onChanged:(value) async {
+            if (value && (Util.getGlobal("virgl") || Util.getGlobal("mesaZink"))) {
+              if (!context.mounted) return;
+              ScaffoldMessenger.of(context).hideCurrentSnackBar();
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(content: Text(AppLocalizations.of(context)!.graphicsAccelerationConflict))
+              );
+              return;
+            }
             G.prefs.setBool("turnip", value);
             if (!value && Util.getGlobal("dri3")) {
               G.prefs.setBool("dri3", false);
@@ -537,6 +553,14 @@ sed -i -E "s@^(VNC_RESOLUTION)=.*@\\1=${w}x${h}@" \$(command -v startvnc)""");
           ),
           const SizedBox.square(dimension: 8),
           SwitchListTile(title: Text(AppLocalizations.of(context)!.enableMesaZink), subtitle: Text(AppLocalizations.of(context)!.applyOnNextLaunch), value: Util.getGlobal("mesaZink") as bool, onChanged:(value) async {
+            if (value && (Util.getGlobal("virgl") || Util.getGlobal("turnip"))) {
+              if (!context.mounted) return;
+              ScaffoldMessenger.of(context).hideCurrentSnackBar();
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(content: Text(AppLocalizations.of(context)!.graphicsAccelerationConflict))
+              );
+              return;
+            }
             G.prefs.setBool("mesaZink", value);
             setState(() {});
           },),
