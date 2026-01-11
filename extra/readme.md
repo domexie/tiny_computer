@@ -37,6 +37,12 @@ linux在需要数据时，使用socket通知位于安卓的getifaddrs_bridge_ser
 
 Turnip驱动。根据[这里](https://github.com/xDoge26/proot-setup/issues/26#issuecomment-1712404849)和[这里](https://github.com/MastaG/mesa-turnip-ppa)编译
 
+#### Mesa Zink驱动支持:
+
+参见 [mesa-zink-setup.md](mesa-zink-setup.md) 获取完整的安装指南。
+
+**重要区别**：与Virgl和Turnip不同，Mesa Zink的库文件不在Android端或extra文件夹中，而是需要在**容器内通过包管理器安装**（`apt install mesa-vulkan-drivers libvulkan1`）
+
 #### extra/cmatrix
 
 快捷指令的彩蛋。原本放在容器里，但显然放这里更为合适
