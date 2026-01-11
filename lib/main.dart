@@ -525,6 +525,21 @@ sed -i -E "s@^(VNC_RESOLUTION)=.*@\\1=${w}x${h}@" \$(command -v startvnc)""");
             }
             setState(() {});
           },),
+          const SizedBox.square(dimension: 16),
+          const Divider(height: 2, indent: 8, endIndent: 8),
+          const SizedBox.square(dimension: 16),
+          Text(AppLocalizations.of(context)!.mesaZinkAdvantages),
+          const SizedBox.square(dimension: 8),
+          TextFormField(maxLines: null, initialValue: Util.getGlobal("defaultMesaZinkOpt") as String, decoration: InputDecoration(border: OutlineInputBorder(), labelText: AppLocalizations.of(context)!.mesaZinkEnvVar),
+            onChanged: (value) async {
+              await G.prefs.setString("defaultMesaZinkOpt", value);
+            },
+          ),
+          const SizedBox.square(dimension: 8),
+          SwitchListTile(title: Text(AppLocalizations.of(context)!.enableMesaZink), subtitle: Text(AppLocalizations.of(context)!.applyOnNextLaunch), value: Util.getGlobal("mesaZink") as bool, onChanged:(value) async {
+            G.prefs.setBool("mesaZink", value);
+            setState(() {});
+          },),
           const SizedBox.square(dimension: 8),
           SwitchListTile(title: Text(AppLocalizations.of(context)!.enableDRI3), subtitle: Text(AppLocalizations.of(context)!.applyOnNextLaunch), value: Util.getGlobal("dri3") as bool, onChanged:(value) async {
             if (value && !(Util.getGlobal("turnip") && Util.getGlobal("useX11"))) {
